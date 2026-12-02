@@ -34,12 +34,11 @@ import org.frameworkset.tran.util.RecordGenerator;
 import org.frameworkset.tran.util.TranUtil;
 
 import java.io.Writer;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Map;
 
-import static org.frameworkset.tran.ftp.FtpConfig.TRANSFER_PROTOCOL_FTP;
+import static org.frameworkset.tran.ftp.FtpConfig.TRANSFER_PROTOCOL_SFTP;
 
 /**
  * <p>Description: elasticsearch到ftp数据上传案例</p>
@@ -53,22 +52,24 @@ public class ES2FileFtpBatchDemo {
 	public static void main(String[] args){
 		ImportBuilder importBuilder = new ImportBuilder();
 		importBuilder.setBatchSize(100).setFetchSize(1000);
-		String ftpIp = CommonLauncher.getProperty("ftpIP","127.0.0.1");//同时指定了默认值
+		String ftpIp = CommonLauncher.getProperty("ftpIP","10.13.6.211");//同时指定了默认值
 		FileOutputConfig fileFtpOupputConfig = new FileOutputConfig();
+//		fileFtpOupputConfig.setFileEncoding("GBK");
+				
 		FtpOutConfig ftpOutConfig = new FtpOutConfig();
 		ftpOutConfig.setBackupSuccessFiles(true);
 		ftpOutConfig.setTransferEmptyFiles(false);
 		ftpOutConfig.setFtpIP(ftpIp);
 
-		ftpOutConfig.setFtpPort(222);
-		ftpOutConfig.setTransferProtocol(TRANSFER_PROTOCOL_FTP);
-		ftpOutConfig.setFtpUser("test");
-		ftpOutConfig.setFtpPassword("123456");
-		ftpOutConfig.setRemoteFileDir("/");
+		ftpOutConfig.setFtpPort(22);
+		ftpOutConfig.setTransferProtocol(TRANSFER_PROTOCOL_SFTP);
+		ftpOutConfig.setFtpUser("ecs");
+		ftpOutConfig.setFtpPassword("ecs@1234");
+		ftpOutConfig.setRemoteFileDir("/home/ecs/sftp/test");
 		ftpOutConfig.setKeepAliveTimeout(100000);
 		ftpOutConfig.setFailedFileResendInterval(100000);
 		fileFtpOupputConfig.setFtpOutConfig(ftpOutConfig);
-		fileFtpOupputConfig.setFileDir("D:\\workdir");
+		fileFtpOupputConfig.setFileDir("c:\\workdir\\ftp");
 		fileFtpOupputConfig.setMaxFileRecordSize(1000);
 		fileFtpOupputConfig.setLineSeparator(TranUtil.lineSeparator);//设置行分隔符
 		fileFtpOupputConfig.setFilenameGenerator(new FilenameGenerator() {
@@ -227,7 +228,7 @@ public class ES2FileFtpBatchDemo {
 				else{
 					context.addFieldValue("ipinfo", "");
 				}
-				DateFormat dateFormat = SerialUtil.getDateFormateMeta().toDateFormat();
+//				DateFormat dateFormat = SerialUtil.getDateFormateMeta().toDateFormat();
 //				Date optime = context.getDateValue("LOG_OPERTIME",dateFormat);
 //				context.addFieldValue("logOpertime",optime);
 				context.addFieldValue("newcollecttime",new Date());
